@@ -61,4 +61,4 @@ if __name__ == "__main__":
 
 Useful:
 =======
-[[Convert the [[opt, arg]] list to a dictionary. | Zip List of Tuples to Dictionary]]
+[[Convert the \[\[opt, arg\]\] list to a dictionary. | Zip List of Tuples to Dictionary]]
