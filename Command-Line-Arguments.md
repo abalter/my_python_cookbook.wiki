@@ -64,3 +64,26 @@ Convert the list of `[opt, arg]` tuples into a dictionary:
     opt_dict = dict(opts)
 
 Yes, that simple...
+
+https://docs.python.org/2/library/getopt.html
+
+Argparse
+========
+
+https://docs.python.org/2/library/argparse.html#module-argparse
+
+https://docs.python.org/2/howto/argparse.html
+
+https://docs.python.org/2/howto/argparse.html
+
+https://pymotw.com/2/argparse/
+
+https://mkaz.tech/python-argparse-cookbook.html
+
+https://argparse.googlecode.com/svn/trunk/doc/add_argument.html
+
+https://argparse.googlecode.com/svn/trunk/doc/index.html
+
+
+
+
