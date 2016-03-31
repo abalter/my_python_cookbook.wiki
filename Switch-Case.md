@@ -28,3 +28,8 @@ while True:
     print ( 'Must be less than 5')
     break
 ```
+
+Other ideas:
+* http://code.activestate.com/recipes/269708-some-python-style-switches/?in=user-1521341
+* http://stackoverflow.com/questions/60208/replacements-for-switch-statement-in-python/6606540#6606540
+
