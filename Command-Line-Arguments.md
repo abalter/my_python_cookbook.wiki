@@ -58,3 +58,7 @@ def main(argv):
 if __name__ == "__main__":
    main(sys.argv[1:])
 ```
+
+Useful:
+=======
+[[Convert the [[opt, arg]] list to a dictionary. | Zip List of Tuples to Dictionary]]
