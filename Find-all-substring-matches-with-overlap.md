@@ -8,3 +8,6 @@
 [(7, 15), (12, 20), (33, 41)]
 >>> 
 ```
+
+http://stackoverflow.com/a/4664889/188963
+http://stackoverflow.com/a/37313669/188963
