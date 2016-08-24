@@ -17,3 +17,15 @@ with open(...) as f:
 f = open("filename", "r")
 while 
 ```
+
+Reading File line by line in R
+http://stackoverflow.com/questions/12626637/reading-a-text-file-in-r-line-by-line
+```
+fileName <- "up_down.txt"
+conn <- file(fileName,open="r")
+linn <-readLines(conn)
+for (i in 1:length(linn)){
+   print(linn[i])
+}
+close(conn)
+```
