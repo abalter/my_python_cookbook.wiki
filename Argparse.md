@@ -48,3 +48,76 @@ if __name__ == "__main__":
         chipseq_config.writeFoldChange()
 
 ```
+
+```
+if __name__ == "__main__":
+
+    import argparse
+
+    parser = argparse.ArgumentParser(
+        description='Count kmers in fastq files',
+        epilog="""Tip: You can use this to create your reference. For instance
+            run on your reference geneome without the --reference (-r)
+            flag"""
+        )
+    parser.add_argument('--sample', '-s',
+        required=True,
+        type=str,
+        help="The sample fastq file"
+        )
+   parser.add_argument('--outfile', '-o',
+        required=False,
+        type=str,
+        help="output file",
+        default=None
+        )
+    parser.add_argument('--kmer-length', '-k',
+        required=True,
+        type=int,
+        help="kmer length"
+        )
+    parser.add_argument('--reference', '-r',
+        required=False,
+        type=str,
+        help="reference kmer count file for normalized counts",
+        default=None
+        )
+
+    args = parser.parse_args()
+
+    #sys.exit()
+
+    sample = args.sample
+    outfilename = args.outfile
+    kmer_length = args.kmer_length
+    ref_countfile = args.reference
+
+    #print("sample " + sample)
+    #print("kmer_length " + str(kmer_length))
+
+    ### Count kmers
+    kmer_counts = countKmers(
+        samplefile=sample,
+        kmer_length=kmer_length
+    )
+
+    ### create outfile object or leave as None
+    if outfilename != None:
+        outfile = open(outfilename, 'w')
+    else:
+        print("No outfile specified. Writing to stdout.")
+
+    if ref_countfile == None:
+        print("Did not get a reference file. Not normalizing.")
+        printKmerCounts(
+            sample_kmer_counts=kmer_counts,
+            outfile=outfile
+        )
+    else:
+        print("Got reference file " + ref_countfile + ". Normalizing")
+        printNormalizedKmerCounts(
+            sample_kmer_counts=kmer_counts,
+            ref_countfile=ref_countfile,
+            outfile=outfile
+        )
+```
