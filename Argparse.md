@@ -121,3 +121,36 @@ if __name__ == "__main__":
             outfile=outfile
         )
 ```
+
+
+```
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(
+        description='Find max and min of a specific column',
+        epilog="""A future enhancement will be to handle multiple columns."""
+        )
+    parser.add_argument('--file', '-f',
+        required=True,
+        type=str,
+        help="The input file"
+        )
+    parser.add_argument('--column', '-c',
+        required=True,
+        type=int,
+        help="The column number, 1 indexed like `cut` and other shell tools.",
+        )
+    parser.add_argument('--delimiter', '-d',
+        required=False,
+        type=str,
+        help="Column separator. Defaults to tab.",
+        default="\t"
+        )
+
+    args = parser.parse_args()
+
+    min, max = findMinMax(args.file, args.column, args.delimiter)
+
+    print("{}\t{}".format(min, max))
+```
